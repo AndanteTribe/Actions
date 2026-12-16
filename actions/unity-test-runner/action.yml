@@ -90,8 +90,8 @@ inputs:
     description: 'Container registry and repository to pull image from.'
   containerRegistryImageVersion:
     required: false
-    default: '3'
-    description: 'Container registry image version.'
+    default: ''
+    description: 'Pin the container image generation. Leave empty for automatic selection by GameCI.'
   runAsHostUser:
     required: false
     default: 'false'
@@ -108,7 +108,7 @@ runs:
   steps:
     # see: https://github.com/game-ci/unity-test-runner
     - id: unity-test-runner
-      uses: game-ci/unity-test-runner@32e57712352b500e17974b245a6dce9e11a73213 # v4.4.0
+      uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
       with:
         unityVersion: ${{ inputs.unityVersion }}
         customImage: ${{ inputs.customImage }}
